@@ -1,0 +1,143 @@
+Single Vendor Clothing Store Ecomerce Website
+
+Users:
+1. Admin: Product Add, Product Update, Product Delete, Manage Orders,Change Settings of Website
+2. User: Search Product,Order Products,Manage Cart,Return Order,Pagination,Filter,Wishlist
+
+Others:
+Authentication + Role Based Access Control
+Notification: Nodemailer,
+
+Search: Tshirt
+
+Extras:
+AI: Input: Mujhe shirt dikhayiye party wear 
+Ouput: Products
+Payment Module
+
+Backend Folder Structure:
+backend 
+ |
+ src ----|
+        server.js (Main Entry Point of backend)
+        routes (Folder that will contain all routes files)
+        controllers (Folder that will contain handler functions)
+        models (Folder that will contain all database models/tables)
+        config (Folder that will contain all configuration files like connection to db)
+ .env (File that contains all environment varaibles, it contains varaibles which we cannot share to other users)
+
+Backend Libraries:
+mongoose (For dealing with database)
+express (For making server)
+dotenv (For accessing varaibles of .env file)
+cors (For allowing backend to accept request from out frontend)
+nodemon (For restarting server whenever code changes)
+bcrypt (For password hashing)
+jsonwebtoken (For generating token)
+cookie-parser (For handling cookie related work)
+multer (Used to manage file uploads)
+
+Command:
+npm i express mongoose cors dotenv nodemon bcrypt jsonwebtoken cookie-parser multer
+
+Task 1:
+Create structure of tables of this project db and api structure
+
+Users:
+{
+    name: String,
+    email: String,
+    password: String,
+    role: ["admin","user"]
+}
+
+/register: That will used to register user 
+/login
+
+
+Today Class:
+Models: database tables 
+Schema
+
+User:
+{
+    name: String,
+    email: String,
+    password: String,
+    role: ["user","admin"],
+    cart: [],
+    wishlist: [],
+    address: String,
+    contactNumber: Number 
+}
+
+Product:
+{
+    title: String,
+    description: String,
+    price: Number,
+    images: [],
+    category: String,
+    subcategory: String,
+    discount: Number,
+    stock: Number,
+    features: [
+        {key: "Brand",value: "b1"},
+        {key: "Material", value: "Cotton"}
+    ],
+    variants: [
+
+    ]
+}
+
+
+Orders:
+{
+    userId: String,
+    items: [
+        {productId: String,quantity: Number, varaint: {}}
+    ],
+    orderStatus: ["pending","shipped","delivered","cancelled","returned"],
+    shippingAddress: String,
+    paymentStatus: ["pending","completed"],
+    totalOrderValue: Number,
+    paymentMode: String,
+    deliveredAt: Date
+
+}
+
+
+Routes:
+autRoutes: All routes related to Authentication
+
+POST: /register 
+POST: /login
+GET: /me 
+GET: /logout
+
+categoryRoutes: All routes related to manageing category
+GET: / (Get all category)
+POST: / (Add new category)
+PUT: / (Update old category, or add subcategory inside it)
+Delete: / (Delete category)
+
+productRoutes: All routes related to products:
+GET: /all (Get all products)
+GET: /:productId : (Get single product)
+POST: /: (Add a single product)
+PUT: /: (Update product)
+DELETE: / : (Delete Product)
+
+
+orderRoutes: All routes related to order 
+GET: /all: Get all orders of a customer/user. (Only access to admin)
+GET: /user-orders: Get all orders for current login users. (User must be login)
+POST: /create : Used to create order. (User must be login)
+PUT: /update-status: Used to update order status (Only access by admin)
+
+
+
+Frontend Libraries:
+react-roter-dom (For managing routes in react)
+react-icons (For adding icons in react)
+axios (Used to calling apis)
